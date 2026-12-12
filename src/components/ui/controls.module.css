@@ -1,0 +1,92 @@
+.panel {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  gap: 0.9rem;
+  max-width: min(92vw, 360px);
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+  background: rgb(10 10 12 / 0.72);
+  backdrop-filter: blur(10px);
+  color: #f4f4f5;
+  font-size: 0.8rem;
+}
+
+.bottom-right {
+  right: 1rem;
+  bottom: 1rem;
+}
+
+.bottom-left {
+  left: 1rem;
+  bottom: 1rem;
+}
+
+.top-right {
+  top: 1rem;
+  right: 1rem;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.fieldset:disabled {
+  opacity: 0.5;
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.option {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.option:hover {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.option[aria-pressed="true"] {
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  color: #0a0a0b;
+}
+
+.range {
+  display: grid;
+}
+
+.range input {
+  width: 100%;
+  accent-color: #f4f4f5;
+}
+
+.output {
+  color: #f4f4f5;
+}

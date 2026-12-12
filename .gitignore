@@ -1,0 +1,40 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs and temporary files
+npm-debug.log*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Personal Claude Code configuration (shared config lives in .claude/settings.json)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Vercel
+.vercel

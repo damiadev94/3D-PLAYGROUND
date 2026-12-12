@@ -1,0 +1,10 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  background: #0b1020;
+}
+
+.note {
+  color: #fcd34d;
+  font-size: 0.72rem;
+}

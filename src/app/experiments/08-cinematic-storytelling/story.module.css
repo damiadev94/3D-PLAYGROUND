@@ -1,0 +1,67 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #8fa6c7;
+}
+
+.progress {
+  position: fixed;
+  z-index: 2;
+  top: 50%;
+  right: 1.25rem;
+  width: 2px;
+  height: 30vh;
+  transform: translateY(-50%);
+  background: rgb(255 255 255 / 0.25);
+}
+
+.progressBar {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.story {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  min-height: 130vh;
+  padding: 0 clamp(1.25rem, 7vw, 7rem);
+}
+
+.copy {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 30rem;
+  color: #fff;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+}
+
+.number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+}

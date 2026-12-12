@@ -1,0 +1,12 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  transition: background-color 400ms ease;
+}
+
+.axes {
+  max-width: 34ch;
+  color: #a1a1aa;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}

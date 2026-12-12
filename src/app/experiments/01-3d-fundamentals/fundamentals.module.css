@@ -1,0 +1,33 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  background: #0f1115;
+}
+
+.legend {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: rgb(15 17 21 / 0.8);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #d4d4d8;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend span {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
