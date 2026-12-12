@@ -42,4 +42,6 @@ The registry lives in `src/data/experiments.ts`.
 - Architecture: [`docs/architecture/`](docs/architecture/) · Standards: [`docs/standards/`](docs/standards/)
 - Decisions: [`docs/decisions/decision-register.md`](docs/decisions/decision-register.md)
 - Evaluation: [`docs/evaluations/`](docs/evaluations/)
+- Knowledge Base (reusable techniques, patterns, components, rejected approaches): [`docs/knowledge-base/`](docs/knowledge-base/)
+- Knowledge export (standard, protocol, registry): [`docs/export/`](docs/export/)
 - Original spec: [`docs/specs/SPEC-001.md`](docs/specs/SPEC-001.md)

@@ -1,0 +1,954 @@
+# SPEC-002 — KNOWLEDGE MANAGEMENT & EXPORT SYSTEM
+## 3D Experience Playground
+
+## 1. Objetivo
+
+Evolucionar el proyecto **3D Experience Playground** incorporando un sistema estructurado de investigación, documentación, validación y exportación de conocimiento técnico.
+
+El Playground debe funcionar como un laboratorio independiente de investigación y desarrollo de experiencias web 3D.
+
+Su responsabilidad es investigar, experimentar, implementar, probar, documentar y validar soluciones técnicas que puedan reutilizarse en distintos proyectos y entornos de desarrollo.
+
+El objetivo es evitar repetir investigaciones, facilitar la reutilización de implementaciones y construir progresivamente una base de conocimiento técnico confiable.
+
+El sistema debe permitir:
+
+- Documentar técnicas de implementación.
+- Registrar patrones arquitectónicos.
+- Desarrollar componentes reutilizables.
+- Evaluar soluciones técnicas.
+- Registrar resultados de rendimiento.
+- Documentar compatibilidad.
+- Identificar limitaciones.
+- Conservar implementaciones de referencia.
+- Generar paquetes de conocimiento autónomos y exportables.
+
+El Playground debe poder desarrollar todas estas capacidades sin conocer la existencia, arquitectura, estructura o convenciones de ningún sistema externo.
+
+## 2. Principios arquitectónicos
+
+### 2.1 Independencia absoluta
+
+El Playground es un proyecto autónomo.
+
+No debe conocer ni depender de otros repositorios, laboratorios, sistemas de agentes o proyectos consumidores.
+
+No incorporar referencias específicas a:
+
+- Creative Web Lab.
+- Web Projects.
+- Repositorios externos del usuario.
+- Estructuras de directorios externas.
+- Agentes de otros sistemas.
+- Skills de otros sistemas.
+- Convenciones particulares de otros proyectos.
+
+La documentación debe ser genérica y aplicable a cualquier consumidor externo.
+
+### 2.2 Desacoplamiento
+
+La comunicación con sistemas externos debe producirse mediante artefactos exportables.
+
+No establecer:
+
+- Importaciones entre repositorios.
+- Rutas absolutas externas.
+- Dependencias compartidas obligatorias.
+- Configuraciones acopladas.
+- Automatizaciones que modifiquen otros repositorios.
+- Referencias que requieran acceso al Playground para comprender una solución exportada.
+
+### 2.3 Autonomía documental
+
+Cada solución validada debe poder comprenderse, evaluarse e implementarse a partir de su documentación y los recursos incluidos en su paquete.
+
+### 2.4 Evidencia antes que afirmaciones
+
+No considerar una solución validada únicamente porque funciona en una demostración visual.
+
+La promoción de estado debe depender de criterios técnicos, pruebas y evidencia documentada.
+
+### 2.5 Simplicidad
+
+Utilizar Markdown, Git y las capacidades existentes de Claude Code.
+
+No incorporar infraestructura compleja sin una necesidad demostrada.
+
+---
+
+# 3. Auditoría inicial
+
+Antes de modificar archivos:
+
+1. Inspeccionar el estado actual del repositorio.
+2. Leer el `CLAUDE.md` vigente.
+3. Revisar la estructura documental.
+4. Revisar `docs/decisions/decision-register.md`.
+5. Revisar `docs/evaluations/`.
+6. Inspeccionar los ocho experimentos.
+7. Identificar convenciones existentes.
+8. Detectar documentación duplicada o contradictoria.
+
+No asumir que la estructura actual coincide exactamente con especificaciones anteriores.
+
+No reconstruir el Playground.
+
+No modificar los ocho experimentos aprobados.
+
+No instalar dependencias.
+
+No instalar MCPs.
+
+No modificar configuraciones globales.
+
+No alterar otros repositorios.
+
+Entregar un breve diagnóstico antes de comenzar la implementación.
+
+---
+
+# 4. Arquitectura del sistema de conocimiento
+
+Incorporar una capa documental denominada **Knowledge Base**.
+
+Su responsabilidad es centralizar el conocimiento producido durante la experimentación.
+
+Estructura de referencia:
+
+```text
+docs/
+├── architecture/
+├── standards/
+├── decisions/
+├── evaluations/
+│
+├── knowledge-base/
+│   ├── README.md
+│   ├── research/
+│   ├── techniques/
+│   ├── implementation-patterns/
+│   ├── components/
+│   ├── validated-solutions/
+│   ├── performance/
+│   ├── compatibility/
+│   ├── rejected-approaches/
+│   └── templates/
+│
+└── export/
+    ├── README.md
+    ├── export-standard.md
+    ├── export-protocol.md
+    ├── export-registry.md
+    ├── packages/
+    └── templates/
+```
+
+Adaptar la estructura a las convenciones existentes.
+
+No crear directorios vacíos sin una función concreta.
+
+## 4.1 Research
+
+Contiene investigaciones todavía no validadas.
+
+Ejemplos:
+
+- Nuevas técnicas de animación.
+- Alternativas de rendering.
+- Sistemas de partículas.
+- Shaders.
+- Técnicas de cámara.
+- Integraciones entre GSAP y R3F.
+
+Cada investigación debe identificar su estado, hipótesis, fuentes y resultados.
+
+## 4.2 Techniques
+
+Contiene explicaciones técnicas sobre cómo implementar determinadas capacidades.
+
+Ejemplos:
+
+- Camera choreography.
+- Scroll-driven animation.
+- Procedural geometry.
+- Environment lighting.
+- Shader-based effects.
+- Scene transitions.
+
+Una técnica puede estar documentada sin que necesariamente exista un componente reutilizable.
+
+## 4.3 Implementation Patterns
+
+Contiene patrones de arquitectura y procedimientos de implementación.
+
+Ejemplos:
+
+- Integración de GSAP con React Three Fiber.
+- Gestión del ciclo de vida de escenas.
+- Lazy loading de modelos GLB.
+- Sincronización de scroll y cámara.
+- Gestión de recursos 3D.
+
+## 4.4 Components
+
+Contiene componentes reutilizables implementados y evaluados.
+
+Cada componente debe especificar:
+
+- Propósito.
+- API.
+- Props.
+- Dependencias.
+- Instalación.
+- Ejemplo de uso.
+- Limitaciones.
+- Compatibilidad.
+- Requisitos de integración.
+
+No todos los componentes deben convertirse en paquetes npm.
+
+## 4.5 Validated Solutions
+
+Contiene soluciones que superaron el proceso de validación.
+
+Debe ser la sección de mayor confiabilidad de la Knowledge Base.
+
+Cada solución debe tener evidencia suficiente para respaldar su estado.
+
+## 4.6 Performance
+
+Contiene benchmarks y resultados de rendimiento.
+
+Registrar:
+
+- Hardware.
+- GPU.
+- CPU.
+- Navegador.
+- Resolución.
+- DPR.
+- Escena evaluada.
+- FPS.
+- Draw calls.
+- Memoria cuando sea posible.
+- Configuración de rendering.
+- Condiciones de prueba.
+
+Nunca presentar una medición sin contexto como un benchmark universal.
+
+## 4.7 Compatibility
+
+Contiene información sobre compatibilidad:
+
+- Navegadores.
+- Dispositivos.
+- GPUs.
+- Versiones de dependencias.
+- Limitaciones de WebGL.
+- Comportamientos específicos.
+
+## 4.8 Rejected Approaches
+
+Documenta soluciones descartadas.
+
+Incluir:
+
+- Problema original.
+- Alternativa probada.
+- Motivo del rechazo.
+- Problemas encontrados.
+- Condiciones bajo las cuales podría reconsiderarse.
+
+Esto evita repetir investigaciones que ya demostraron no ser convenientes.
+
+---
+
+# 5. Estados del conocimiento
+
+Establecer un sistema de clasificación inequívoco.
+
+### Experimental
+
+La técnica está siendo investigada.
+
+Puede contener implementaciones incompletas o hipótesis.
+
+No debe utilizarse como referencia de producción sin evaluación adicional.
+
+### Implemented
+
+Existe una implementación funcional en el Playground.
+
+Todavía no se ha completado una evaluación suficiente.
+
+### Tested
+
+La solución pasó pruebas funcionales y técnicas definidas.
+
+Todavía puede tener limitaciones pendientes.
+
+### Validated
+
+La solución superó los criterios de aceptación establecidos y tiene evidencia documentada.
+
+Puede considerarse una referencia técnica confiable dentro del alcance y las condiciones declaradas.
+
+### Deprecated
+
+La solución fue reemplazada o dejó de ser recomendable.
+
+Debe indicar qué alternativa la sustituye.
+
+### Rejected
+
+La solución fue evaluada y descartada.
+
+Debe documentarse la justificación.
+
+IMPORTANTE:
+
+No promover automáticamente los ocho experimentos existentes a `validated`.
+
+Su aprobación visual no implica que todas sus técnicas internas hayan superado una validación de rendimiento, compatibilidad o reutilización.
+
+Mantener el estado real de cada elemento.
+
+---
+
+# 6. Estándar de documentación de soluciones
+
+Crear:
+
+`docs/knowledge-base/templates/solution-template.md`
+
+Cada solución debe incluir:
+
+## Identificación
+
+- ID.
+- Nombre.
+- Estado.
+- Categoría.
+- Fecha de creación.
+- Última actualización.
+- Experimento de origen.
+
+## Problema
+
+¿Qué necesidad técnica resuelve?
+
+## Resultado
+
+¿Qué comportamiento o capacidad proporciona?
+
+## Arquitectura
+
+¿Cómo está implementada?
+
+## Stack
+
+- Tecnologías.
+- Dependencias.
+- Versiones.
+- Requisitos.
+
+## Implementación
+
+- Estructura.
+- Código de referencia.
+- API.
+- Configuración.
+- Procedimiento.
+
+## Integración
+
+Explicar cómo incorporar la solución en otro proyecto.
+
+Distinguir entre:
+
+- Código reutilizable directamente.
+- Código que requiere adaptación.
+- Conceptos que deben reimplementarse según el contexto.
+
+## Validación
+
+- Pruebas ejecutadas.
+- Resultados.
+- Evidencias.
+- Entornos evaluados.
+
+## Rendimiento
+
+Documentar resultados reales cuando estén disponibles.
+
+No inventar benchmarks.
+
+## Compatibilidad
+
+Especificar las versiones, dispositivos y navegadores probados.
+
+## Limitaciones
+
+Identificar las condiciones en las que la solución puede fallar o dejar de ser conveniente.
+
+## Referencias
+
+Incluir documentación oficial, fuentes técnicas y archivos relacionados.
+
+## Reutilización
+
+Indicar los contextos en los que la solución puede resultar útil y las condiciones necesarias para aplicarla.
+
+---
+
+# 7. Sistema de evaluación
+
+Crear:
+
+`docs/evaluations/evaluation-standard.md`
+
+Establecer criterios para evaluar soluciones.
+
+Como mínimo:
+
+### Calidad funcional
+
+- Cumple el objetivo.
+- Comportamiento consistente.
+- Manejo de errores.
+- Ciclo de vida correcto.
+
+### Calidad técnica
+
+- Arquitectura.
+- Mantenibilidad.
+- Modularidad.
+- Reutilización.
+- Dependencias.
+
+### Rendimiento
+
+- FPS.
+- Draw calls.
+- Memoria.
+- Carga de recursos.
+- Comportamiento en dispositivos reales.
+
+### Compatibilidad
+
+- Navegadores.
+- Dispositivos.
+- Resoluciones.
+- WebGL.
+
+### Accesibilidad
+
+- Navegación.
+- Contenido semántico.
+- Controles.
+- Movimiento reducido.
+- Fallbacks.
+
+### Evidencia
+
+Cada evaluación debe identificar qué se comprobó realmente y bajo qué condiciones.
+
+Diferenciar pruebas automatizadas, inspección visual y mediciones reales.
+
+No exigir métricas que no puedan medirse razonablemente.
+
+---
+
+# 8. Sistema de exportación de conocimiento
+
+Incorporar una capa denominada **Knowledge Export System**.
+
+Su responsabilidad es generar paquetes autónomos que permitan reutilizar conocimiento fuera del Playground.
+
+El sistema debe ser completamente independiente de la identidad, arquitectura o estructura de los consumidores.
+
+No debe conocer el destino de los paquetes.
+
+## 8.1 Principios de exportación
+
+Cada paquete debe:
+
+- Ser autónomo.
+- Tener identificación estable.
+- Tener versión.
+- Incluir su estado.
+- Contener documentación suficiente.
+- Identificar dependencias.
+- Explicar requisitos.
+- Incluir limitaciones.
+- Incluir referencias.
+- Poder comprenderse sin consultar conversaciones anteriores.
+- No depender de rutas locales del Playground.
+
+## 8.2 Tipos de paquetes
+
+Permitir exportar distintos tipos de conocimiento:
+
+1. **Technique Package:** explicación técnica y procedimiento.
+2. **Implementation Pattern Package:** patrón arquitectónico y ejemplo.
+3. **Component Package:** componente reutilizable, API y guía.
+4. **Validated Solution Package:** solución completa con evidencia.
+5. **Research Package:** investigación con hipótesis, pruebas y resultados.
+6. **Performance Report Package:** benchmark y condiciones de medición.
+
+No forzar que todos los paquetes tengan la misma estructura interna.
+
+Cada tipo debe incluir los documentos necesarios para su propósito.
+
+## 8.3 Estructura de paquete
+
+Utilizar una estructura como referencia:
+
+```text
+packages/
+└── EXP-001-example/
+    ├── README.md
+    ├── metadata.md
+    ├── solution.md
+    ├── implementation.md
+    ├── integration-guide.md
+    ├── validation-report.md
+    └── references.md
+```
+
+La estructura puede variar según el tipo de paquete.
+
+No generar paquetes ficticios para soluciones inexistentes.
+
+Crear una plantilla reutilizable para cada tipo de paquete cuando sea necesario.
+
+## 8.4 Metadatos
+
+Cada paquete debe incluir:
+
+- ID.
+- Nombre.
+- Tipo.
+- Versión.
+- Estado.
+- Fecha.
+- Categorías.
+- Tecnologías.
+- Dependencias.
+- Compatibilidad.
+- Origen.
+- Referencias.
+- Limitaciones.
+
+## 8.5 Integración genérica
+
+El documento `integration-guide.md` debe explicar:
+
+- Qué resuelve.
+- Cuándo utilizarlo.
+- Cuándo no utilizarlo.
+- Requisitos previos.
+- Dependencias.
+- Procedimiento de incorporación.
+- Configuración.
+- Ejemplo de uso.
+- Validación posterior a la integración.
+- Adaptaciones necesarias.
+
+No asumir un framework o arquitectura de destino si la solución no lo requiere.
+
+Cuando una solución dependa de Next.js, React o R3F, declararlo explícitamente.
+
+## 8.6 Distribución
+
+Los paquetes deben poder copiarse o trasladarse manualmente a cualquier entorno.
+
+No crear mecanismos automáticos que modifiquen repositorios externos.
+
+No establecer dependencias de filesystem.
+
+No asumir acceso a Internet ni a servicios externos para comprender un paquete.
+
+---
+
+# 9. Protocolo de exportación
+
+Crear:
+
+`docs/export/export-protocol.md`
+
+Definir el siguiente procedimiento:
+
+### Fase 1 — Identificación
+
+Determinar qué conocimiento tiene valor de reutilización.
+
+### Fase 2 — Evaluación
+
+Verificar su estado y evidencia.
+
+### Fase 3 — Documentación
+
+Completar el estándar correspondiente.
+
+### Fase 4 — Preparación
+
+Crear el paquete con su estructura y metadatos.
+
+### Fase 5 — Revisión
+
+Comprobar:
+
+- Integridad.
+- Claridad.
+- Reproducibilidad.
+- Dependencias.
+- Compatibilidad.
+- Limitaciones.
+- Evidencias.
+
+### Fase 6 — Aprobación
+
+La aprobación de exportación es una decisión humana.
+
+El estado `Validated` no implica automáticamente que se haya exportado o aprobado un paquete.
+
+### Fase 7 — Publicación local
+
+Registrar el paquete como preparado para exportación.
+
+La distribución queda fuera de las responsabilidades del Playground.
+
+---
+
+# 10. Registro de exportaciones
+
+Crear:
+
+`docs/export/export-registry.md`
+
+Registrar:
+
+- ID.
+- Nombre.
+- Versión.
+- Tipo.
+- Estado de validación.
+- Estado de exportación.
+- Fecha.
+- Ubicación del paquete.
+- Observaciones.
+
+Estados de exportación:
+
+- Draft.
+- Ready for review.
+- Approved.
+- Exported.
+- Rejected.
+- Superseded.
+
+No marcar un paquete como `Exported` si solamente se creó un borrador.
+
+No registrar destinos externos obligatorios.
+
+---
+
+# 11. Índice de conocimiento
+
+Crear:
+
+`docs/knowledge-base/README.md`
+
+Debe funcionar como punto de entrada para personas y agentes.
+
+Incluir:
+
+- Objetivo de la Knowledge Base.
+- Clasificación del contenido.
+- Estados.
+- Cómo buscar soluciones.
+- Cómo documentar investigaciones.
+- Cómo registrar componentes.
+- Cómo promover una solución.
+- Cómo preparar una exportación.
+
+Facilitar búsquedas por:
+
+- Tecnología.
+- Problema.
+- Funcionalidad.
+- Tipo de implementación.
+- Estado.
+- Experimento de origen.
+
+No implementar un sistema de búsqueda complejo ni una base de datos.
+
+Markdown es suficiente para esta fase.
+
+---
+
+# 12. Integración con Claude Code
+
+Actualizar el `CLAUDE.md` existente.
+
+Agregar una sección sobre Knowledge Management.
+
+Establecer que los agentes deben:
+
+1. Consultar la Knowledge Base antes de investigar nuevamente.
+2. Identificar el estado de cada solución.
+3. No tratar soluciones experimentales como validadas.
+4. Registrar resultados relevantes.
+5. Documentar nuevas soluciones cuando exista valor de reutilización.
+6. Utilizar las plantillas correspondientes.
+7. Respetar los criterios de evaluación.
+8. Preparar paquetes exportables cuando se solicite.
+
+Actualizar las instrucciones de los agentes solamente cuando sea necesario.
+
+### 12.1 3D Experience Architect
+
+Debe consultar la Knowledge Base antes de proponer una arquitectura 3D.
+
+Debe identificar soluciones existentes y evaluar su aplicabilidad.
+
+### 12.2 Scene Developer
+
+Debe consultar patrones y componentes existentes antes de desarrollar nuevas implementaciones.
+
+Debe documentar componentes con potencial de reutilización.
+
+### 12.3 Motion Engineer
+
+Debe consultar técnicas de animación y scroll existentes.
+
+Debe registrar nuevos patrones de animación cuando aporten valor reutilizable.
+
+### 12.4 Visual QA
+
+Debe utilizar los criterios de evaluación y los informes existentes.
+
+Debe aportar evidencia para determinar si una solución puede promoverse de estado.
+
+No conceder permisos adicionales sin justificación.
+
+Todos los agentes deben mantener su independencia y trabajar exclusivamente dentro del alcance del Playground.
+
+---
+
+# 13. Auditoría del conocimiento existente
+
+Inspeccionar los ocho experimentos aprobados.
+
+Identificar qué conocimientos podrían convertirse en soluciones reutilizables.
+
+No implementar nuevas funcionalidades ni modificar las escenas.
+
+Crear:
+
+`docs/knowledge-base/initial-knowledge-audit.md`
+
+Para cada experimento, identificar:
+
+- Técnicas demostradas.
+- Tecnologías involucradas.
+- Patrones potencialmente reutilizables.
+- Componentes candidatos.
+- Qué falta validar.
+- Posibles soluciones exportables.
+
+No asumir que una demostración visual equivale a una implementación lista para producción.
+
+No crear paquetes de exportación hasta contar con evidencia suficiente.
+
+La auditoría debe identificar oportunidades, no fabricar entregables para llenar categorías.
+
+---
+
+# 14. Decisiones y trazabilidad
+
+Registrar las nuevas decisiones en:
+
+`docs/decisions/decision-register.md`
+
+Utilizar el formato existente.
+
+Documentar como mínimo:
+
+- Incorporación de Knowledge Base.
+- Estados de validación.
+- Estándar de documentación.
+- Sistema de exportación.
+- Tipos de paquetes.
+- Protocolo de exportación.
+- Independencia de consumidores externos.
+- Criterios de promoción de soluciones.
+
+No modificar decisiones anteriores sin justificación.
+
+---
+
+# 15. Seguridad y propiedad intelectual
+
+Mantener las reglas existentes de seguridad.
+
+Además:
+
+- Identificar licencias de código y assets.
+- Registrar atribuciones.
+- No exportar código de terceros sin verificar sus condiciones de uso.
+- No incluir credenciales.
+- No incluir datos personales.
+- No incluir configuraciones locales.
+- No incluir dependencias innecesarias.
+- Evitar referencias a archivos fuera del paquete.
+
+Un paquete debe conservar la información necesaria para identificar su procedencia y sus condiciones de reutilización.
+
+---
+
+# 16. Automatización y herramientas
+
+No introducir automatizaciones complejas.
+
+No instalar:
+
+- MCPs.
+- Bases de datos.
+- Servicios externos.
+- Sistemas de documentación externos.
+- Nuevas dependencias.
+
+El sistema debe funcionar con Markdown, Git y las capacidades existentes de Claude Code.
+
+La prioridad es definir un protocolo consistente antes de automatizarlo.
+
+---
+
+# 17. Fases de ejecución
+
+## FASE 0 — Auditoría
+
+Inspeccionar el estado real del proyecto y la documentación.
+
+Entregable: diagnóstico.
+
+## FASE 1 — Diseño
+
+Definir la arquitectura documental y el sistema de exportación.
+
+Entregable: estructura y documentos base.
+
+## FASE 2 — Implementación
+
+Crear Knowledge Base, plantillas, registro y protocolo.
+
+Entregable: sistema documental funcional.
+
+## FASE 3 — Integración con Claude Code
+
+Actualizar CLAUDE.md y las instrucciones de los agentes.
+
+Entregable: agentes capaces de consultar y producir conocimiento estructurado.
+
+## FASE 4 — Auditoría de experimentos
+
+Analizar los ocho experimentos existentes.
+
+Entregable: informe de oportunidades de reutilización.
+
+## FASE 5 — Validación
+
+Comprobar:
+
+- Consistencia documental.
+- Validez de referencias.
+- Integridad de los paquetes.
+- Coherencia de estados.
+- Ausencia de duplicación innecesaria.
+- Cumplimiento del estándar de exportación.
+- Independencia respecto de sistemas externos.
+
+Ejecutar validaciones técnicas existentes si los cambios afectan código.
+
+No alterar los experimentos para conseguir que pasen validaciones no relacionadas con esta especificación.
+
+## FASE 6 — Informe final
+
+Entregar un informe detallado con:
+
+1. Estructura implementada.
+2. Documentos creados.
+3. Archivos modificados.
+4. Cambios realizados en CLAUDE.md.
+5. Cambios en agentes.
+6. Sistema de estados.
+7. Estándar de documentación.
+8. Protocolo de exportación.
+9. Auditoría de los ocho experimentos.
+10. Soluciones candidatas.
+11. Paquetes preparados, si existen.
+12. Limitaciones.
+13. Decisiones pendientes.
+14. Próximos pasos recomendados.
+
+---
+
+# 18. Criterios de aceptación
+
+La SPEC-002 estará completada cuando:
+
+- Existe una Knowledge Base organizada.
+- Los estados del conocimiento están definidos.
+- Existe un estándar de documentación.
+- Existe un sistema de evaluación.
+- Existe un sistema de exportación.
+- Existen plantillas de paquetes.
+- Existe un registro de exportaciones.
+- Existe un protocolo documentado.
+- CLAUDE.md contempla la consulta y producción de conocimiento.
+- Los agentes conocen el sistema.
+- Los ocho experimentos fueron auditados.
+- No se promovieron soluciones sin evidencia.
+- No se modificaron los experimentos aprobados.
+- No se modificaron otros repositorios.
+- No se instalaron dependencias.
+- La documentación es consistente y verificable.
+- El sistema no contiene referencias ni dependencias hacia consumidores externos específicos.
+
+---
+
+# 19. Instrucción final de ejecución
+
+Actuá como arquitecto del sistema de conocimiento y responsable de implementación.
+
+Ejecutá la especificación sobre el repositorio existente.
+
+No reconstruyas el Playground.
+
+No cambies su stack.
+
+No modifiques las escenas aprobadas.
+
+No agregues dependencias.
+
+No instales MCPs.
+
+No modifiques configuraciones globales.
+
+No modifiques otros repositorios.
+
+No introduzcas referencias a sistemas externos específicos.
+
+Priorizá un sistema documental sencillo, riguroso, escalable y útil para producir conocimiento técnico reutilizable.
+
+La meta no es producir documentación por producirla.
+
+La meta es conseguir que una técnica o solución investigada en el Playground pueda comprenderse, evaluarse, reproducirse y reutilizarse en cualquier entorno de desarrollo, sin necesidad de repetir toda la investigación.
+
+El Playground debe producir conocimiento; no debe conocer ni controlar a sus consumidores.
+
+Ante decisiones arquitectónicas que alteren significativamente el alcance, detenerse y solicitar aprobación.
+
+Al terminar, entregar el informe final y diferenciar claramente lo implementado, lo validado y lo pendiente.

@@ -84,3 +84,59 @@ Status values: `accepted` · `proposed` · `superseded` · `deprecated`. New dec
 - **Date:** 2026-12-11 · **Status:** accepted
 - **Decision:** `.claude/settings.json` allows only validation scripts and read-only git; installs, Playwright browser installs, commits and pushes ask; `.env*` reads/edits, lockfile and spec edits are denied. Agents: architect without Bash; scene-developer and motion-engineer with Bash for validation; visual-qa with Bash + Write but no Edit.
 - **Justification:** Spec §8.5 and §15 (minimum permissions). Command-level limits live in settings because subagent `tools` only accepts tool names.
+
+### DEC-013 — Knowledge Base as a documentation layer
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** Add `docs/knowledge-base/` (README index, templates, initial audit, one folder per content kind) as the single place for reusable technical knowledge (SPEC-002 §4).
+- **Context:** Knowledge was spread across skills, experiment READMEs, the setup audit and this register, with no reliability status.
+- **Alternatives:** Extend the experiment registry (`src/data/experiments.ts`) with knowledge fields; a docs site or database.
+- **Justification:** Markdown + git + YAML front matter is enough to search with `grep` (SPEC-002 §2.5, §11, §16). Keeps the experiment registry focused on demos.
+- **Consequences:** Category folders are created with their first entry (consistent with DEC-009). The README index must be updated by hand.
+
+### DEC-014 — Knowledge statuses separate from experiment statuses
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** Knowledge items use `experimental · implemented · tested · validated · deprecated · rejected`. Experiments keep `planned · in-development · validated`. The two scales are independent.
+- **Context:** SPEC-002 §5. Both scales contain `validated`, with different meanings.
+- **Alternatives:** One unified scale for experiments and knowledge (would change the registry shape and the E2E tests).
+- **Justification:** An approved demo does not prove that its internal techniques are reusable, fast or compatible (SPEC-002 §5, "IMPORTANT").
+- **Consequences:** `evaluation-standard.md` is split into Part A (experiments) and Part B (knowledge items). No existing experiment or technique was promoted.
+
+### DEC-015 — Documentation standard with typed templates
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** `templates/solution-template.md` (techniques, patterns, validated solutions) plus specific templates for components, research, performance, compatibility and rejected approaches. IDs `KB-<TYPE>-NNN`, never reused; files `<KB-ID>-<kebab-name>.md`.
+- **Justification:** SPEC-002 §6 sections apply to solutions; research, benchmarks and rejections need different fields (§4.1, §4.6, §4.8).
+- **Consequences:** Every entry carries YAML front matter (`id`, `kind`, `status`, `technologies`, `origin`, `evidence`…) used for search.
+
+### DEC-016 — Knowledge Export System
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** Add `docs/export/` with `export-standard.md`, `export-protocol.md`, `export-registry.md` and file templates. Packages live in `docs/export/packages/<KB-ID>-<name>/` (created with the first package). Package ID = source KB ID; SemVer per package; one registry row per version.
+- **Context:** SPEC-002 §8–§10.
+- **Alternatives:** A separate package ID scheme; npm packages; automatic sync to consumers.
+- **Justification:** A 1:1 KB ↔ package mapping avoids a second identifier. Manual copy keeps the playground unaware of its consumers.
+- **Consequences:** No packages exist yet (no item meets the minimum evidence).
+
+### DEC-017 — Package types and minimum status per type
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** Six package types (technique, implementation pattern, component, validated solution, research, performance report), each with its own required files (matrix in `export-standard.md`). Minimum knowledge status: technique `implemented`; pattern and component `tested`; validated solution `validated`; research any status (labelled as unvalidated); performance report n/a.
+- **Justification:** SPEC-002 §8.2 asks not to force a single structure; exporting a technique early with its status visible is useful, while code-bearing packages need tests.
+- **Consequences:** The status is shown in the package README header so consumers can judge the risk.
+
+### DEC-018 — Export protocol with human approval
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** 7 phases (identification → evaluation → documentation → preparation → review → **human approval** → local publication). Export statuses: `Draft · Ready for review · Approved · Exported · Rejected · Superseded`.
+- **Justification:** SPEC-002 §9: `validated` must not imply exported.
+- **Consequences:** `Exported` means "committed and approved in this repository"; distribution is outside the playground's responsibilities.
+
+### DEC-019 — Independence from external consumers
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** The Knowledge Base, export system, `CLAUDE.md` and agent instructions do not name or assume any external repository, project, agent system or directory layout. Packages must not reference playground paths.
+- **Context:** SPEC-002 §2.1–§2.2. `CLAUDE.md` previously described the playground relative to two named sibling spaces; that sentence was made generic.
+- **Alternatives:** Also rewriting DEC-001 and SPEC-001, which mention sibling folders.
+- **Justification:** DEC-001 and SPEC-001 are historical records (this register is append-only; `docs/specs/**` is edit-protected). They describe where the repo was created, not a dependency.
+- **Consequences:** The export review checklist includes a `grep` for playground paths and consumer names.
+
+### DEC-020 — Promotion criteria for knowledge items
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** Promotion rules in `evaluation-standard.md` Part B: `implemented` = working code + static/build; `tested` = written acceptance criteria + functional evidence + report; `validated` = all criteria + human visual review + real-GPU performance (or a recorded human waiver) + listed compatibility + **human decision**. Evidence must say whether it comes from an automated test, a visual inspection or a real measurement; SwiftShader is never performance evidence (DEC-011).
+- **Justification:** SPEC-002 §2.4, §7.
+- **Consequences:** The initial audit keeps every candidate at `implemented` at most. The three `rejected` entries (KB-REJ-001…003) only record rejections already decided in the SPEC-001 audit (F-01, F-03) and DEC-008; they are not new decisions.

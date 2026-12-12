@@ -1,3 +1,8 @@
 # Evaluation reports
 
-One file per evaluation: `EXP-NNN-YYYY-MM-DD.md`, based on `../report-template.md`. Reports are append-only history.
+One file per evaluation. Reports are append-only history.
+
+| Subject | File name | Template |
+|---|---|---|
+| Experiment | `EXP-NNN-YYYY-MM-DD.md` | `../report-template.md` |
+| Knowledge item | `KB-XXX-NNN-YYYY-MM-DD.md` | `../solution-report-template.md` |

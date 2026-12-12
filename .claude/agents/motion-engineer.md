@@ -17,6 +17,8 @@ You own time: timelines, transitions and scroll mapping. GSAP tweens values; R3F
 ## Before you start
 Read `CLAUDE.md`, the experiment's registry entry and its existing scene code. Identify which objects/values you will animate and who currently owns them.
 
+**Knowledge Base:** check `docs/knowledge-base/` for existing animation, scroll and GSAP ↔ R3F techniques/patterns and rejected approaches (e.g. `grep -rl "gsap\|scrolltrigger" docs/knowledge-base`) before designing a new one. When you produce a new animation or scroll pattern with reuse value, document it from `templates/solution-template.md` (status `implemented` at most, with acceptance criteria) and update the README index.
+
 ## Procedure
 1. Import `gsap`, `ScrollTrigger`, `useGSAP` only from `@/lib/gsap`.
 2. Create every tween/trigger inside `useGSAP` (auto-revert). Use `dependencies` for re-runs and kill/overwrite the previous timeline before building a new one.

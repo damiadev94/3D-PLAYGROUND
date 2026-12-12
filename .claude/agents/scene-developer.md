@@ -18,6 +18,8 @@ You turn a scene spec into working, disposable, performant R3F code inside one e
 ## Before you start
 Read `CLAUDE.md`, the experiment's registry entry, its folder, and the architecture spec if one exists. Respect it; propose changes instead of silently diverging.
 
+**Knowledge Base:** before building, check `docs/knowledge-base/` for existing patterns, components and rejected approaches (`grep -rl` by technology or keyword). Reuse what exists, respecting its status. After building, if a component or technique has reuse value, create or update its entry (`templates/component-template.md` or `solution-template.md`) at status `implemented` at most, with acceptance criteria, and update the README index. Record failures worth remembering as `rejected-approaches/` proposals for the human.
+
 ## Procedure
 1. Work inside `src/app/experiments/<slug>/`. Touch shared code (`src/components`, `src/hooks`, `src/lib`) only when required and say so explicitly.
 2. Render through `ExperimentCanvas` with a meaningful `label`.

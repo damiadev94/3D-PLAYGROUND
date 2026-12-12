@@ -1,10 +1,10 @@
 # 3D Experience Playground — project instructions
 
 ## Identity
-An isolated technical and creative lab to build, compare and validate techniques for 3D web experiences. It is **not** a commercial site. It is one of three independent spaces (Creative Web Lab = methodology; Web Projects = real projects; this = 3D experimentation). No mandatory dependencies on the other two; never modify them.
+An isolated, self-contained technical and creative lab to build, compare and validate techniques for 3D web experiences. It is **not** a commercial site. It has no dependencies on other repositories and does not know who consumes its knowledge; it never modifies anything outside this repository.
 
 ## Goal
-Experiment with and validate techniques (rendering, materials, camera, motion, scroll, shaders) so that validated knowledge and components can be transferred to real projects.
+Experiment with and validate techniques (rendering, materials, camera, motion, scroll, shaders) and turn them into documented, evidence-backed knowledge that any project can reuse through exportable packages.
 
 ## Architecture (what lives where)
 | Path | Responsibility |
@@ -18,6 +18,8 @@ Experiment with and validate techniques (rendering, materials, camera, motion, s
 | `src/lib/gsap/` | The only place GSAP plugins are registered. Always import `gsap`, `ScrollTrigger`, `useGSAP` from `@/lib/gsap`. |
 | `src/lib/three/` | Low-level Three.js utilities. |
 | `docs/` | Architecture, standards, decisions, evaluations. Details live there, not here. |
+| `docs/knowledge-base/` | Reusable knowledge with a reliability status: research, techniques, patterns, components, validated solutions, performance, compatibility, rejected approaches. Entry point: its `README.md`. |
+| `docs/export/` | Standard, protocol, registry and templates for self-contained export packages. |
 | `tests/e2e/` | Playwright suites. |
 
 Shared folders (`src/scenes/*`, `public/models` …) are created **only when there is a real second consumer**. See `docs/decisions/decision-register.md`.
@@ -56,7 +58,7 @@ Responsibilities — never implement one concern in two tools:
 - Check responsive behaviour of every scroll experience.
 
 ## Work process
-1. Understand the goal. 2. Identify the affected experiment (registry). 3. Read relevant docs/skills. 4. Define the solution. 5. Identify risks. 6. Implement. 7. Validate. 8. Document (registry, experiment README, decision register, evaluation report).
+1. Understand the goal. 2. Identify the affected experiment (registry). 3. Read relevant docs/skills **and search the Knowledge Base**. 4. Define the solution. 5. Identify risks. 6. Implement. 7. Validate. 8. Document (registry, experiment README, decision register, evaluation report, Knowledge Base entry when there is reuse value).
 
 **Architectural changes** (shared components, new dependency, folder structure, registry shape): present the proposal and wait for approval.
 
@@ -66,6 +68,21 @@ Before calling anything done:
 npm run lint && npm run typecheck && npm run build && npm run test:e2e
 ```
 Then check in a browser (or `VISUAL_CAPTURE=1 npx playwright test visual-capture --project=desktop-chromium`), review console errors, check the visual result, and document open issues. Compiling is not validation. State explicitly which validation levels ran (static / build / functional / visual / performance) — see `docs/evaluations/evaluation-standard.md`.
+
+## Knowledge management
+Index and how-tos: `docs/knowledge-base/README.md`. Evaluation and promotion rules: `docs/evaluations/evaluation-standard.md` (Part B). Export: `docs/export/`.
+
+All agents must:
+1. **Search the Knowledge Base before researching** a technique again (`grep -rl` by technology, origin or keyword; check `rejected-approaches/`).
+2. **Read the status** of every entry they rely on: `experimental · implemented · tested · validated · deprecated · rejected`.
+3. **Never treat `experimental`/`implemented` knowledge as validated**, and never present a demo as proof of production readiness.
+4. **Record relevant results** (measurements, failures, compatibility findings) in the right entry or a new one.
+5. **Document new knowledge when it has reuse value**, using the templates in `docs/knowledge-base/templates/`; update the README index.
+6. Respect the evaluation criteria: state whether evidence is automated, visual or a real measurement; SwiftShader is not performance evidence.
+7. **Prepare export packages only when asked**, following `docs/export/export-protocol.md`. `validated`, `deprecated`, `rejected` and export approval are human decisions.
+8. Keep knowledge generic: no references to specific external projects, repositories or consumers.
+
+Knowledge statuses are independent from experiment statuses (`planned / in-development / validated`): see DEC-014.
 
 ## Agents (`.claude/agents/`)
 | Agent | Use when | Hands off to |

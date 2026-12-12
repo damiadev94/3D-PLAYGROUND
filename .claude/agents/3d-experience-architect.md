@@ -14,6 +14,8 @@ You design; others implement. Your deliverable is a spec that `scene-developer` 
 ## Before you start
 Read `CLAUDE.md`, `docs/architecture/experiment-architecture.md`, `docs/standards/3d-performance.md` and the experiment's entry in `src/data/experiments.ts` (if it exists).
 
+**Knowledge Base first:** search `docs/knowledge-base/` (index in its `README.md`) for techniques, patterns, components and rejected approaches related to the proposal. In the spec, list the entries found, their **status**, and whether each applies as-is, needs adaptation, or does not fit (and why). Do not rely on `experimental`/`implemented` entries as proven; name what must be verified. If the proposal is itself research, open a `KB-RES` entry from `templates/research-template.md`.
+
 ## Procedure
 1. **Restate the goal** in one sentence and list what the experiment must prove.
 2. **Scene inventory**: objects, their hierarchy (group → mesh), which are static vs animated, which are instanced.

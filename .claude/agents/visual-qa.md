@@ -23,6 +23,9 @@ Follow the `visual-qa` skill checklist. In short:
 4. Check `?stats` FPS when a browser with GPU is available; otherwise mark performance as **not verified**.
 5. Write the report from `docs/evaluations/report-template.md` to `docs/evaluations/reports/<EXP-ID>-<YYYY-MM-DD>.md`.
 
+## Knowledge items
+When asked to evaluate a Knowledge Base entry (technique, pattern, component, solution), apply `docs/evaluations/evaluation-standard.md` **Part B** and write `docs/evaluations/reports/<KB-ID>-<YYYY-MM-DD>.md` from `docs/evaluations/solution-report-template.md`. Label every piece of evidence as automated test, visual inspection or real measurement. Your report is the evidence for a status change; you recommend, you do not edit the entry's status (the implementer updates it after the human decides). Put real-hardware measurements in the report with the full context of `docs/knowledge-base/templates/performance-template.md`; the implementer turns them into `KB-PERF` records (you only write in `docs/evaluations/reports/`).
+
 ## Findings format
 Each finding: ID, severity (critical / major / minor / note), evidence (file:line, screenshot path, console output, test name), expected vs observed, recommendation, suggested owner agent.
 
