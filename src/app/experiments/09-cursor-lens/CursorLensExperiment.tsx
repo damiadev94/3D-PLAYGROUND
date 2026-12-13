@@ -23,7 +23,7 @@ const ACCEPTED_TYPES = "image/png,image/jpeg,image/webp,image/avif";
 
 const debugOptions = [
   { value: "off", label: "Off" },
-  { value: "normals", label: "Normals" },
+  { value: "bevel", label: "Bevel map" },
 ] as const;
 const capsuleOptions = [
   { value: "show", label: "Show" },
@@ -123,7 +123,7 @@ export function CursorLensExperiment({ images }: CursorLensExperimentProps) {
         <LensPass
           settings={settings}
           quality={quality}
-          debug={debug === "normals"}
+          debug={debug === "bevel"}
           reducedMotion={reducedMotion}
           background={CONTENT_BACKGROUND}
         >
@@ -176,6 +176,16 @@ export function CursorLensExperiment({ images }: CursorLensExperimentProps) {
             formatValue={(value) => `${value}px`}
           />
           <RangeControl
+            id="lens-magnification"
+            label="Magnification"
+            min={1}
+            max={2.5}
+            step={0.05}
+            value={settings.magnification}
+            onChange={updateSetting("magnification")}
+            formatValue={(value) => `${value.toFixed(2)}×`}
+          />
+          <RangeControl
             id="lens-refraction"
             label="Edge refraction"
             min={0}
@@ -186,14 +196,14 @@ export function CursorLensExperiment({ images }: CursorLensExperimentProps) {
             formatValue={(value) => value.toFixed(2)}
           />
           <RangeControl
-            id="lens-magnification"
-            label="Magnification"
-            min={1}
-            max={2}
-            step={0.05}
-            value={settings.magnification}
-            onChange={updateSetting("magnification")}
-            formatValue={(value) => `${value.toFixed(2)}×`}
+            id="lens-bevel"
+            label="Edge width"
+            min={0.02}
+            max={0.5}
+            step={0.01}
+            value={settings.bevelWidth}
+            onChange={updateSetting("bevelWidth")}
+            formatValue={(value) => `${Math.round(value * 100)}%`}
           />
           <RangeControl
             id="lens-dispersion"

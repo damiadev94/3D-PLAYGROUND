@@ -48,12 +48,12 @@ sequenceDiagram
 
 ## Implementation
 - **Structure:** lens pass (target + quad + loop), lens shader, content scene, settings as data.
-- **Optical model:** spherical cap, `h = sqrt(1 - d²)`, `d` = distance / radius.
-  `lensed = p / magnification + dir · (1 - h)^1.5 · refraction · radius`; per spectral tap `t ∈ [0,1]`, the sample offset is the base displacement × `(1 + dispersion · (2t - 1))`. Triangular RGB weights, normalised per channel, so 3 taps = pure R/G/B and 8 taps = smoother spectrum.
+- **Optical model:** flat magnifier with a rounded bevel. `d` = distance / radius, `bevel = smoothstep(1 - bevelWidth, 1, d)`.
+  `lensed = p / magnification + dir · bevel² · refraction · radius`; per spectral tap `t ∈ [0,1]`, the sample offset is the base displacement × `(1 + dispersion · (2t - 1))`. Triangular RGB weights, normalised per channel, so 3 taps = pure R/G/B and 8 taps = smoother spectrum.
 - **Rim:** `smoothstep` on `|dist - radius|` with `fwidth` antialiasing; width scales with DPR.
 - **Colour:** the target is linear; output through `colorspace_fragment`, `toneMapped={false}`.
 - **Reference code:** `src/app/experiments/09-cursor-lens/lensShader.ts`, `LensPass.tsx` (playground readers).
-- **API / configuration:** radius (CSS px), refraction 0–1, magnification 1–2, dispersion 0–0.5, rim 0–1, follow speed (damping lambda), quality 3 | 8 taps.
+- **API / configuration:** radius (CSS px), magnification 1–2.5, refraction 0–1, bevel width 0.02–0.5 (fraction of radius), dispersion 0–0.5, rim 0–1, follow speed (damping lambda), quality 3 | 8 taps.
 - **Procedure:**
   1. Create a fullscreen render target (`useFBO({ samples: 4 })`).
   2. Mount content in a separate `Scene` with `createPortal`.
@@ -91,6 +91,7 @@ Not measured. Expected cost: one extra full-resolution render target (half float
 Tested only on headless Chromium (SwiftShader). WebGL2 required (Three.js r163+). Untested: Safari, Firefox, mobile GPUs.
 
 ## Limitations
+- A spherical-cap displacement over the whole radius reads as a fisheye and fights the zoom; keep refraction on a narrow bevel when the goal is a magnifier.
 - Only refracts what is rendered into the target; HTML over the canvas is unaffected.
 - Screen-space approximation: no real thickness, no internal reflection, no parallax with depth.
 - Samples outside the screen are clamped (edge smear when the lens touches the border).
@@ -107,3 +108,4 @@ Hero sections with a cursor magnifier, product reveals, "inspect" interactions o
 | Date | Change | Status |
 |---|---|---|
 | 2026-12-12 | Created from EXP-009 | implemented |
+| 2026-12-12 | Model changed: spherical cap (fisheye; the edge push cancelled the zoom) → uniform zoom + rim bevel, after human comparison with the visual reference | implemented |

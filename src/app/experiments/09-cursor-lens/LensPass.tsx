@@ -39,6 +39,7 @@ interface LensUniforms {
   uRadius: IUniform<number>;
   uPixelRatio: IUniform<number>;
   uRefraction: IUniform<number>;
+  uBevelWidth: IUniform<number>;
   uMagnification: IUniform<number>;
   uDispersion: IUniform<number>;
   uRim: IUniform<number>;
@@ -50,11 +51,11 @@ const MAX_DELTA = 0.1;
 
 function readUniforms(material: ShaderMaterial): LensUniforms | null {
   const u = material.uniforms;
-  const { uResolution, uCenter, uRadius, uPixelRatio, uRefraction, uMagnification, uDispersion, uRim, uDebug } = u;
-  if (!uResolution || !uCenter || !uRadius || !uPixelRatio || !uRefraction || !uMagnification || !uDispersion || !uRim || !uDebug) {
+  const { uResolution, uCenter, uRadius, uPixelRatio, uRefraction, uBevelWidth, uMagnification, uDispersion, uRim, uDebug } = u;
+  if (!uResolution || !uCenter || !uRadius || !uPixelRatio || !uRefraction || !uBevelWidth || !uMagnification || !uDispersion || !uRim || !uDebug) {
     return null;
   }
-  return { uResolution, uCenter, uRadius, uPixelRatio, uRefraction, uMagnification, uDispersion, uRim, uDebug };
+  return { uResolution, uCenter, uRadius, uPixelRatio, uRefraction, uBevelWidth, uMagnification, uDispersion, uRim, uDebug };
 }
 
 /** Idle path when nothing points at the page: a slow Lissajous curve. */
@@ -87,6 +88,7 @@ export function LensPass({ settings, quality, debug, reducedMotion, background, 
       uRadius: { value: 0 },
       uPixelRatio: { value: 1 },
       uRefraction: { value: 0 },
+      uBevelWidth: { value: 0.1 },
       uMagnification: { value: 1 },
       uDispersion: { value: 0 },
       uRim: { value: 0 },
@@ -170,6 +172,7 @@ export function LensPass({ settings, quality, debug, reducedMotion, background, 
     u.uRadius.value = motion.radius * dpr;
     u.uPixelRatio.value = dpr;
     u.uRefraction.value = settings.refraction;
+    u.uBevelWidth.value = settings.bevelWidth;
     u.uMagnification.value = settings.magnification;
     u.uDispersion.value = settings.dispersion;
     u.uRim.value = settings.rim;

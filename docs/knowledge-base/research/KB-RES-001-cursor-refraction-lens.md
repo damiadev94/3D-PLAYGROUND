@@ -45,6 +45,7 @@ Alternatives compared on quality, cost, complexity and compatibility; the chosen
 | Date | Trial | Observation | Evidence |
 |---|---|---|---|
 | 2026-12-12 | Option B in EXP-009, Reference and Prism presets | **Observed:** centre magnification, compression at the rim, RGB fringes on type and stripes, antialiased rim; no console errors. **Inferred:** cost is bounded by the lens area (taps only inside it). | headless captures (SwiftShader); E2E `EXP-009 lens presets, quality switch and image upload` |
+| 2026-12-12 | Human comparison with the reference | **Observed (human):** the spherical-cap model deformed the whole lens and showed little zoom; the reference is mostly uniform zoom + dispersion, with refraction only at the edge. Model changed to uniform zoom + narrow rim bevel; headless captures show a straight grid inside the lens. | human review of a test image; headless captures |
 
 ## Conclusion
 - Hypothesis confirmed for quality and functionality; performance **not verified** (no real-GPU measurement).

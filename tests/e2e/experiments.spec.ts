@@ -94,7 +94,7 @@ test.describe("interactive controls", () => {
     // Recompiles the lens program (SAMPLES define) and back.
     await page.getByRole("button", { name: "8 taps" }).click();
     await page.getByRole("button", { name: "3 taps" }).click();
-    await page.getByRole("button", { name: "Normals" }).click();
+    await page.getByRole("button", { name: "Bevel map" }).click();
     await page.getByRole("button", { name: "Off", exact: true }).click();
 
     await page.getByLabel("Load image from disk").setInputFiles({

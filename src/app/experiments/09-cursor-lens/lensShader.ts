@@ -2,14 +2,17 @@
  * Screen-space refraction lens. GLSL kept as TypeScript strings (same
  * convention as EXP-005): no bundler loader, no extra dependency.
  *
- * Optical model (an approximation, not a ray tracer): the lens is a spherical
- * cap of height h = sqrt(1 - d²), d = distance to the centre / radius.
- * - Magnification pulls sample positions towards the centre (zoom in).
- * - Refraction pushes them outwards with (1 - h)^1.5, so the effect is ~0 in
- *   the middle and strongest at the rim: what lies just outside the lens is
- *   compressed into its edge, like a glass ball.
- * - Dispersion scales that displacement per wavelength (blue bends more than
- *   red) and reconstructs RGB from SAMPLES spectral taps.
+ * Optical model (an approximation, not a ray tracer): a flat magnifier with a
+ * rounded bevel, like a thick glass disc.
+ * - Magnification is uniform across the lens: samples are pulled towards the
+ *   centre by 1 / magnification. This is the dominant effect.
+ * - Refraction only happens on a narrow bevel at the rim (uBevelWidth, as a
+ *   fraction of the radius): there, samples are pushed outwards with a
+ *   quadratic ramp, so the edge bends and compresses what lies around it.
+ * - Dispersion scales the whole displacement per wavelength (blue bends more
+ *   than red). Because the zoom displacement grows with the distance to the
+ *   centre, fringes are faint in the middle and stronger towards the rim,
+ *   peaking on the bevel. RGB is rebuilt from SAMPLES spectral taps.
  */
 
 export const lensVertexShader = /* glsl */ `
@@ -32,7 +35,8 @@ export const lensFragmentShader = /* glsl */ `
   uniform vec2 uCenter;       // lens centre in UV (0..1)
   uniform float uRadius;      // lens radius in drawing-buffer px
   uniform float uPixelRatio;
-  uniform float uRefraction;
+  uniform float uRefraction;  // bevel push at the rim, as a fraction of the radius
+  uniform float uBevelWidth;  // bevel width, as a fraction of the radius
   uniform float uMagnification;
   uniform float uDispersion;
   uniform float uRim;
@@ -65,10 +69,11 @@ export const lensFragmentShader = /* glsl */ `
     }
 
     float d = min(dist / radius, 1.0);
-    float h = sqrt(1.0 - d * d);
     vec2 dir = dist > 0.0 ? toFrag / dist : vec2(0.0);
+    // 0 on the flat part of the lens, 1 at the rim.
+    float bevel = smoothstep(1.0 - max(uBevelWidth, 0.001), 1.0, d);
 
-    vec2 lensed = toFrag / uMagnification + dir * pow(1.0 - h, 1.5) * uRefraction * radius;
+    vec2 lensed = toFrag / uMagnification + dir * bevel * bevel * uRefraction * radius;
     vec2 displacement = lensed - toFrag;
 
     vec3 sum = vec3(0.0);
@@ -82,14 +87,13 @@ export const lensFragmentShader = /* glsl */ `
     }
     vec3 lensColor = sum / weights;
 
-    // Glass cues: fresnel-like brightening towards the rim + a soft top-left highlight.
-    float fresnel = pow(1.0 - h, 3.0);
-    float highlight = smoothstep(0.75, 1.0, d) * smoothstep(0.4, 1.0, dot(dir, normalize(vec2(-0.7, 0.7))));
-    lensColor += (fresnel * 0.07 + highlight * 0.12) * uRim;
+    // Glass cues: the bevel catches light + a soft top-left highlight on it.
+    float highlight = smoothstep(0.4, 1.0, dot(dir, normalize(vec2(-0.7, 0.7))));
+    lensColor += bevel * (0.06 + highlight * 0.12) * uRim;
 
     if (uDebug > 0.5) {
-      // Visualise the cap normal: xy = direction × slope, z = height.
-      lensColor = vec3(dir * (1.0 - h) * 0.5 + 0.5, h);
+      // Flat zone in blue, bevel ramp in red→yellow, push direction in green.
+      lensColor = mix(vec3(0.15, 0.3, 0.9), vec3(1.0, bevel, 0.0), step(0.001, bevel)) * (0.6 + 0.4 * dir.y);
     }
 
     float inside = 1.0 - smoothstep(radius - aa, radius + aa, dist);

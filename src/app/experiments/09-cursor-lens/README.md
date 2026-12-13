@@ -10,7 +10,7 @@ Technique entry: `docs/knowledge-base/techniques/KB-TEC-001-screen-space-refract
 - lensTypes.ts — types and folder constants shared by server and client
 - CursorLensExperiment.tsx — controls, content selection, file upload (object URLs)
 - LensPass.tsx — render target, portal, pointer tracking, damped motion, manual render loop
-- lensShader.ts — fullscreen lens GLSL (spherical cap, spectral taps, rim)
+- lensShader.ts — fullscreen lens GLSL (uniform zoom, rim bevel, spectral taps, rim line)
 - ContentScene.tsx — what the lens refracts: cover-fitted backdrop + 3D capsule
 - contentTexture.ts — procedural CanvasTexture backdrop (system fonts)
 - lensPresets.ts — presets and quality options as data
@@ -37,3 +37,4 @@ Formats: PNG, JPEG, WebP, AVIF. Images are cover-fitted to the viewport. With `n
 | Date | Change | Observation | Validation levels |
 |---|---|---|---|
 | 2026-12-12 | Initial implementation (technique B: screen-space lens pass) | Headless captures: magnification, edge compression and spectral fringes are visible on stripes and type; the rim is clean. The glass cues (fresnel/highlight) were too strong in the first capture and were reduced. | static ✔ · build ✔ · functional ✔ (E2E incl. upload + quality switch) · visual: headless captures reviewed by the implementer, human review and mobile pending · performance: not verified (SwiftShader only) |
+| 2026-12-12 | Optical model changed after human review against the reference: spherical cap → flat magnifier + rim bevel. New control: edge width. Magnification up to 2.5×; Reference preset 1.5× zoom, 14% bevel, dispersion 0.08 | The cap model bent the whole lens (fisheye) and its outward push cancelled the zoom. Now the grid stays straight inside the lens, only the bevel bends, fringes grow towards the rim. | static ✔ · build ✔ · functional ✔ · visual: headless captures reviewed by the implementer; human review pending · performance: not verified |

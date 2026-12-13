@@ -2,9 +2,11 @@
 export interface LensSettings {
   /** Lens radius in CSS pixels. */
   radius: number;
-  /** Outward bend near the rim, as a fraction of the radius (0 = flat glass). */
+  /** Outward push on the rim bevel, as a fraction of the radius (0 = no edge bend). */
   refraction: number;
-  /** Zoom factor at the centre (1 = none). */
+  /** Width of the refracting bevel, as a fraction of the radius. */
+  bevelWidth: number;
+  /** Uniform zoom factor across the lens (1 = none). The dominant effect. */
   magnification: number;
   /** Spread between the red and blue displacement (0 = no colour fringes). */
   dispersion: number;
@@ -19,15 +21,39 @@ export type LensPresetId = "subtle" | "reference" | "prism";
 export const lensPresets: Record<LensPresetId, { label: string; settings: LensSettings }> = {
   subtle: {
     label: "Subtle",
-    settings: { radius: 120, refraction: 0.2, magnification: 1.1, dispersion: 0.05, rim: 0.5, followSpeed: 10 },
+    settings: {
+      radius: 120,
+      magnification: 1.25,
+      refraction: 0.15,
+      bevelWidth: 0.1,
+      dispersion: 0.04,
+      rim: 0.5,
+      followSpeed: 10,
+    },
   },
   reference: {
     label: "Reference",
-    settings: { radius: 145, refraction: 0.45, magnification: 1.25, dispersion: 0.14, rim: 0.85, followSpeed: 8 },
+    settings: {
+      radius: 145,
+      magnification: 1.5,
+      refraction: 0.3,
+      bevelWidth: 0.14,
+      dispersion: 0.08,
+      rim: 0.85,
+      followSpeed: 8,
+    },
   },
   prism: {
     label: "Prism",
-    settings: { radius: 170, refraction: 0.8, magnification: 1.4, dispersion: 0.35, rim: 1, followSpeed: 6 },
+    settings: {
+      radius: 170,
+      magnification: 1.8,
+      refraction: 0.5,
+      bevelWidth: 0.22,
+      dispersion: 0.25,
+      rim: 1,
+      followSpeed: 6,
+    },
   },
 };
 
