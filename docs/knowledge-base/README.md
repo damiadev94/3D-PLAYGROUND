@@ -50,6 +50,8 @@ Update this table whenever an entry is created or changes status.
 
 | ID | Name | Kind | Status | Technologies | Problem area | Origin |
 |---|---|---|---|---|---|---|
+| [KB-RES-001](research/KB-RES-001-cursor-refraction-lens.md) | Cursor-following refraction lens over web content | research | experimental | three, react-three-fiber, drei, glsl | rendering, shaders, interaction | EXP-009 |
+| [KB-TEC-001](techniques/KB-TEC-001-screen-space-refraction-lens.md) | Screen-space refraction lens (cursor-following) | technique | implemented | three, react-three-fiber, drei, glsl | rendering, shaders, interaction | EXP-009 |
 | [KB-REJ-001](rejected-approaches/KB-REJ-001-autoalpha-scroll-reveals.md) | autoAlpha for scroll-revealed text | rejected-approach | rejected | gsap, scrolltrigger | scroll, accessibility | EXP-004, EXP-007, EXP-008 |
 | [KB-REJ-002](rejected-approaches/KB-REJ-002-nested-transmission.md) | Transmissive object seen through another transmissive object | rejected-approach | rejected | three, react-three-fiber | materials, rendering | EXP-007 |
 | [KB-REJ-003](rejected-approaches/KB-REJ-003-cdn-hdr-presets.md) | Environment presets downloaded from a CDN at runtime | rejected-approach | rejected | drei | lighting, assets | EXP-002, EXP-007 |

@@ -77,6 +77,41 @@ test.describe("interactive controls", () => {
     expect(collector.errors).toEqual([]);
   });
 
+  test("EXP-009 lens presets, quality switch and image upload", async ({ page, collector }) => {
+    // 2×2 opaque PNG: enough to exercise the upload → texture path.
+    const probePng = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4zwAE/xkgFAAb8gP91pbyKwAAAABJRU5ErkJggg==",
+      "base64",
+    );
+
+    await page.goto(experimentRoute("09-cursor-lens"));
+    await expect(page.locator('[data-canvas-state="ready"]')).toHaveCount(1, { timeout: 20_000 });
+
+    await page.mouse.move(400, 300);
+    const prism = page.getByRole("button", { name: "Prism" });
+    await prism.click();
+    await expect(prism).toHaveAttribute("aria-pressed", "true");
+    // Recompiles the lens program (SAMPLES define) and back.
+    await page.getByRole("button", { name: "8 taps" }).click();
+    await page.getByRole("button", { name: "3 taps" }).click();
+    await page.getByRole("button", { name: "Normals" }).click();
+    await page.getByRole("button", { name: "Off", exact: true }).click();
+
+    await page.getByLabel("Load image from disk").setInputFiles({
+      name: "probe.png",
+      mimeType: "image/png",
+      buffer: probePng,
+    });
+    await expect(page.locator('[data-image-state="ready"]')).toHaveCount(1);
+    await expect(page.getByLabel("Content")).toHaveValue(/^upload:probe\.png:/);
+
+    // Back to the procedural backdrop: the uploaded texture is released.
+    await page.getByLabel("Content").selectOption("procedural");
+    await expect(page.locator('[data-image-state="idle"]')).toHaveCount(1);
+
+    expect(collector.errors).toEqual([]);
+  });
+
   test("EXP-005 remounts particles when the count changes", async ({ page, collector }) => {
     await page.goto(experimentRoute("05-particles-shaders"));
     await expect(page.locator('[data-canvas-state="ready"]')).toHaveCount(1, { timeout: 20_000 });

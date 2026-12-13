@@ -207,6 +207,39 @@ export const experiments = [
     accent: "#fb923c",
     limitations: ["White chapter text over the light dawn/noon sky relies on text-shadow; contrast not measured."],
   },
+  {
+    id: "EXP-009",
+    slug: "09-cursor-lens",
+    title: "Cursor Refraction Lens",
+    summary: "A circular glass lens that follows the cursor, magnifying and refracting the scene with prism-like dispersion.",
+    objective: "Reproduce a cursor-following optical lens (magnification, edge refraction, chromatic dispersion) over live WebGL content.",
+    description:
+      "The content scene (procedural typography or a test image, plus a 3D capsule) renders into a render target. A fullscreen ShaderMaterial pass then distorts it inside a circle around the damped pointer: a spherical-cap model drives magnification and edge refraction, and 3 or 8 spectral taps produce the dispersion. No post-processing dependency.",
+    technologies: ["three", "react-three-fiber", "drei", "glsl"],
+    implementation: [
+      "Content scene mounted with createPortal into its own Scene and rendered into a drei useFBO target (MSAA).",
+      "Manual render loop: useFrame with priority 1 renders content → target, then the lens quad → screen.",
+      "Pointer tracked by window listeners into a ref; lens position and radius damped in the frame loop (never React state).",
+      "Lens shader: spherical-cap displacement, per-channel spectral sampling, antialiased rim with fwidth.",
+      "Test images auto-discovered from public/textures/09-cursor-lens/ (and its git-ignored local/ folder) or loaded from disk.",
+    ],
+    expectedResult:
+      "The lens follows the cursor smoothly; content inside is magnified, bent near the rim and shows colour fringes on high-contrast edges, comparable to the visual reference.",
+    validationCriteria: [
+      "Canvas renders without console errors in procedural and image modes.",
+      "Lens follows the pointer with damping; idle autopilot when there is no pointer; static when reduced motion is on.",
+      "Refraction, magnification and dispersion are independently controllable and visible.",
+      "Rim is antialiased at DPR 1 and 2; no visible seam at the lens edge besides the rim.",
+      "Switching images and quality does not leak textures or render targets.",
+    ],
+    status: "in-development",
+    accent: "#3b82f6",
+    limitations: [
+      "Only WebGL content is refracted: HTML text over the canvas is not affected.",
+      "Image library is read when the page is rendered: in a production build, new images need a rebuild.",
+      "Real-GPU and mobile performance not measured yet (one extra fullscreen pass, up to 8 taps inside the lens).",
+    ],
+  },
 ] as const satisfies readonly Experiment[];
 
 export type ExperimentSlug = (typeof experiments)[number]["slug"];

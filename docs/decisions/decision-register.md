@@ -140,3 +140,11 @@ Status values: `accepted` · `proposed` · `superseded` · `deprecated`. New dec
 - **Decision:** Promotion rules in `evaluation-standard.md` Part B: `implemented` = working code + static/build; `tested` = written acceptance criteria + functional evidence + report; `validated` = all criteria + human visual review + real-GPU performance (or a recorded human waiver) + listed compatibility + **human decision**. Evidence must say whether it comes from an automated test, a visual inspection or a real measurement; SwiftShader is never performance evidence (DEC-011).
 - **Justification:** SPEC-002 §2.4, §7.
 - **Consequences:** The initial audit keeps every candidate at `implemented` at most. The three `rejected` entries (KB-REJ-001…003) only record rejections already decided in the SPEC-001 audit (F-01, F-03) and DEC-008; they are not new decisions.
+
+### DEC-021 — Per-experiment test-image folders (EXP-009)
+- **Date:** 2026-12-12 · **Status:** accepted
+- **Decision:** EXP-009 may load raster images: committed, licensed ones from `public/textures/09-cursor-lens/` (row in `public/ASSETS.md`), any image from the git-ignored `public/textures/09-cursor-lens/local/`, or a file picked from disk (object URL, never stored). The page lists both folders on the server (`node:fs`, at render/build time).
+- **Context:** The cursor lens must be compared on several kinds of imagery (photos, type, gradients). DEC-008 restricted the initial phase to procedural assets; the owner asked for a folder to load test images.
+- **Alternatives:** Procedural content only (cannot reproduce photographic references); a static manifest file edited by hand (friction on every new image); a dynamic route reading the folder at request time (does not work on serverless hosts, where `public/` is not on the function filesystem).
+- **Justification:** Follows the asset standard (`textures/<experiment-slug>/`) and keeps licensing intact: only registered images can be committed, scratch images stay local.
+- **Consequences:** Scope is EXP-009 only; DEC-008 still applies to the other experiments. A production build captures the folder listing at build time. A folder is shared only at a second consumer (DEC-009).

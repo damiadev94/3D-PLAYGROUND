@@ -38,3 +38,7 @@ CLAUDE.local.md
 
 # Vercel
 .vercel
+
+# EXP-009 local test images: any image, never committed (licensed ones go one level up + ASSETS.md)
+/public/textures/09-cursor-lens/local/*
+!/public/textures/09-cursor-lens/local/.gitkeep
